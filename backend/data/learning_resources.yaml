@@ -1,0 +1,46 @@
+resources:
+  React:
+    course: React - The Complete Guide
+    platform: Udemy
+    url: https://www.udemy.com/course/react-the-complete-guide-incl-redux/
+  Python:
+    course: Python for Everybody Specialization
+    platform: Coursera
+    url: https://www.coursera.org/specializations/python
+  Docker:
+    course: Docker Mastery
+    platform: Udemy
+    url: https://www.udemy.com/course/docker-mastery/
+  AWS:
+    course: AWS Certified Solutions Architect
+    platform: A Cloud Guru
+    url: https://acloudguru.com/
+  "Machine Learning":
+    course: Machine Learning by Andrew Ng
+    platform: Coursera
+    url: https://www.coursera.org/learn/machine-learning
+  Kubernetes:
+    course: Kubernetes for Developers
+    platform: Udemy
+    url: https://www.udemy.com/course/kubernetes-for-developers/
+  TypeScript:
+    course: Understanding TypeScript
+    platform: Udemy
+    url: https://www.udemy.com/course/understanding-typescript/
+  Node.js:
+    course: Node.js Complete Guide
+    platform: Udemy
+    url: https://www.udemy.com/course/nodejs-the-complete-guide/
+  TensorFlow:
+    course: TensorFlow Developer Certificate
+    platform: Coursera
+    url: https://www.coursera.org/professional-certificates/tensorflow-in-practice
+  CI/CD:
+    course: CI/CD with Jenkins
+    platform: Udemy
+    url: https://www.udemy.com/course/jenkins-from-zero-to-hero/
+
+default_resource:
+  course: Explore courses on Coursera
+  platform: Coursera
+  url: https://www.coursera.org/

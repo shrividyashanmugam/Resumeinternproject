@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Job - HireMind AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body data-role="recruiter">
+
+  <div class="bg-circles">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <nav class="navbar-custom">
+    <div class="d-flex align-items-center gap-3">
+      <button class="navbar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <a href="recruiter-dashboard.html" class="navbar-brand-custom"><i class="fas fa-brain"></i> HireMind AI</a>
+    </div>
+    <button class="navbar-toggle" id="navToggle"><i class="fas fa-ellipsis-v"></i></button>
+    <ul class="navbar-nav-custom" id="navMenu">
+      <li><a href="profile.html" class="nav-link-custom"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="settings.html" class="nav-link-custom"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="blog.html" class="nav-link-custom"><i class="fas fa-newspaper"></i> Blog</a></li>
+      <li><a href="../index.html" class="nav-link-custom logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <ul class="sidebar-menu" id="sidebarMenu"></ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <div class="page-header fade-in-up">
+        <h1 class="page-title">Post a Job Opening</h1>
+        <p class="page-subtitle">Create a new job posting — candidates will apply and resumes will be ranked by ATS score</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="glass-card fade-in-up">
+            <form onsubmit="handlePostJob(event)">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom">Company Name</label>
+                    <input type="text" class="form-control-custom" placeholder="Your Company Name" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom">Job Role / Title</label>
+                    <input type="text" class="form-control-custom" placeholder="e.g. Senior Software Engineer" required>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom">Experience Level</label>
+                    <select class="form-control-custom" required>
+                      <option value="">Select level</option>
+                      <option>Fresher</option>
+                      <option>Experienced</option>
+                      <option>Intern</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom">Experience Required</label>
+                    <input type="text" class="form-control-custom" placeholder="e.g. 3+ Years" required>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom">Location</label>
+                    <input type="text" class="form-control-custom" placeholder="City, Country" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom">Salary Range</label>
+                    <input type="text" class="form-control-custom" placeholder="e.g. ₹10 - 15 LPA" required>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom">Required Skills</label>
+                    <input type="text" class="form-control-custom" placeholder="React, Node.js, AWS (comma separated)" required>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group-custom">
+                    <label class="form-label-custom">Job Description</label>
+                    <textarea class="form-control-custom" rows="6" placeholder="Describe the role, responsibilities, and requirements..." required></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex gap-3">
+                <button type="submit" class="btn-primary-custom"><i class="fas fa-paper-plane"></i> Publish Job</button>
+                <a href="recruiter-dashboard.html" class="btn-outline-custom">Cancel</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skill Gap Analysis - HireMind AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body data-role="seeker">
+
+  <div class="bg-circles">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <nav class="navbar-custom">
+    <div class="d-flex align-items-center gap-3">
+      <button class="navbar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <a href="job-seeker-dashboard.html" class="navbar-brand-custom"><i class="fas fa-brain"></i> HireMind AI</a>
+    </div>
+    <button class="navbar-toggle" id="navToggle"><i class="fas fa-ellipsis-v"></i></button>
+    <ul class="navbar-nav-custom" id="navMenu">
+      <li><a href="profile.html" class="nav-link-custom"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="settings.html" class="nav-link-custom"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="blog.html" class="nav-link-custom"><i class="fas fa-newspaper"></i> Blog</a></li>
+      <li><a href="../index.html" class="nav-link-custom logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <ul class="sidebar-menu" id="sidebarMenu"></ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <div class="flow-steps fade-in-up">
+        <span class="flow-step completed"><i class="fas fa-check"></i> ATS Result</span>
+        <span class="flow-arrow"><i class="fas fa-chevron-right"></i></span>
+        <span class="flow-step active">Skill Gap Analysis</span>
+        <span class="flow-arrow"><i class="fas fa-chevron-right"></i></span>
+        <span class="flow-step">Learning Suggestions</span>
+      </div>
+
+      <div class="page-header fade-in-up">
+        <h1 class="page-title">Skill Gap Analysis</h1>
+        <p class="page-subtitle">Identify skill gaps and get personalized learning recommendations</p>
+      </div>
+
+      <form onsubmit="handleSkillGapSubmit(event)">
+        <div class="row g-4 mb-4">
+          <div class="col-lg-6 fade-in-up">
+            <div class="glass-card">
+              <h5 class="mb-3"><i class="fas fa-user-graduate text-primary me-2"></i>Resume Skills</h5>
+              <textarea class="form-control-custom" rows="5" placeholder="Enter skills from your resume (comma separated)">React, Node.js, JavaScript, HTML, CSS, REST APIs, Git, MongoDB, Express.js</textarea>
+            </div>
+          </div>
+          <div class="col-lg-6 fade-in-up">
+            <div class="glass-card">
+              <h5 class="mb-3"><i class="fas fa-briefcase text-primary me-2"></i>Job Required Skills</h5>
+              <textarea class="form-control-custom" rows="5" placeholder="Enter required skills from job description">React, Node.js, AWS, Docker, Python, Machine Learning, CI/CD, Kubernetes</textarea>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mb-5 fade-in-up">
+          <button type="submit" class="btn-primary-custom"><i class="fas fa-search"></i> Analyze Skill Gap</button>
+        </div>
+      </form>
+
+      <div id="skillGapResults">
+        <div class="row g-4 mb-4">
+          <div class="col-lg-4 fade-in-up">
+            <div class="glass-card">
+              <h5 class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Skills Found</h5>
+              <span class="keyword-tag keyword-matched">React</span>
+              <span class="keyword-tag keyword-matched">Node.js</span>
+              <span class="keyword-tag keyword-matched">JavaScript</span>
+              <span class="keyword-tag keyword-matched">REST APIs</span>
+              <span class="keyword-tag keyword-matched">Git</span>
+            </div>
+          </div>
+          <div class="col-lg-4 fade-in-up">
+            <div class="glass-card">
+              <h5 class="mb-3"><i class="fas fa-times-circle text-danger me-2"></i>Missing Skills</h5>
+              <span class="keyword-tag keyword-missing">AWS</span>
+              <span class="keyword-tag keyword-missing">Docker</span>
+              <span class="keyword-tag keyword-missing">Python</span>
+              <span class="keyword-tag keyword-missing">Machine Learning</span>
+              <span class="keyword-tag keyword-missing">CI/CD</span>
+            </div>
+          </div>
+          <div class="col-lg-4 fade-in-up">
+            <div class="glass-card">
+              <h5 class="mb-3"><i class="fas fa-star text-primary me-2"></i>Recommended Skills</h5>
+              <span class="keyword-tag keyword-recommended">Kubernetes</span>
+              <span class="keyword-tag keyword-recommended">Terraform</span>
+              <span class="keyword-tag keyword-recommended">GraphQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-lg-6 fade-in-up">
+            <div class="glass-card">
+              <h5 class="mb-3">Skills Match (Pie Chart)</h5>
+              <div class="chart-container">
+                <div class="pie-chart-visual" style="background:conic-gradient(var(--success) 0deg 180deg, var(--danger) 180deg 360deg)">
+                  <span class="pie-chart-value">50%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 fade-in-up">
+            <div class="glass-card">
+              <h5 class="mb-3">Skill Comparison (Bar Chart)</h5>
+              <div class="bar-chart-visual">
+                <div class="bar-item">
+                  <div class="bar-fill" data-height="90" style="height:0"></div>
+                  <span class="bar-label">React</span>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-fill" data-height="85" style="height:0"></div>
+                  <span class="bar-label">Node.js</span>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-fill" data-height="20" style="height:0"></div>
+                  <span class="bar-label">AWS</span>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-fill" data-height="15" style="height:0"></div>
+                  <span class="bar-label">Docker</span>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-fill" data-height="30" style="height:0"></div>
+                  <span class="bar-label">Python</span>
+                </div>
+                <div class="bar-item">
+                  <div class="bar-fill" data-height="10" style="height:0"></div>
+                  <span class="bar-label">ML</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card fade-in-up">
+          <h5 class="mb-4"><i class="fas fa-graduation-cap text-primary me-2"></i>Learning Suggestions</h5>
+
+          <div class="learning-card">
+            <div class="learning-icon"><i class="fab fa-react"></i></div>
+            <div class="learning-info">
+              <h6>React Advanced Patterns</h6>
+              <p>Recommended: React - The Complete Guide on Udemy</p>
+            </div>
+            <a href="#" class="learning-link">Start Learning <i class="fas fa-external-link-alt"></i></a>
+          </div>
+
+          <div class="learning-card">
+            <div class="learning-icon"><i class="fab fa-python"></i></div>
+            <div class="learning-info">
+              <h6>Python</h6>
+              <p>Recommended: Python for Everybody Specialization on Coursera</p>
+            </div>
+            <a href="#" class="learning-link">Start Learning <i class="fas fa-external-link-alt"></i></a>
+          </div>
+
+          <div class="learning-card">
+            <div class="learning-icon"><i class="fab fa-docker"></i></div>
+            <div class="learning-info">
+              <h6>Docker</h6>
+              <p>Recommended: Docker Mastery on Udemy</p>
+            </div>
+            <a href="#" class="learning-link">Start Learning <i class="fas fa-external-link-alt"></i></a>
+          </div>
+
+          <div class="learning-card">
+            <div class="learning-icon"><i class="fab fa-aws"></i></div>
+            <div class="learning-info">
+              <h6>AWS</h6>
+              <p>Recommended: AWS Certified Solutions Architect on A Cloud Guru</p>
+            </div>
+            <a href="#" class="learning-link">Start Learning <i class="fas fa-external-link-alt"></i></a>
+          </div>
+
+          <div class="learning-card">
+            <div class="learning-icon"><i class="fas fa-brain"></i></div>
+            <div class="learning-info">
+              <h6>Machine Learning</h6>
+              <p>Recommended: Machine Learning by Andrew Ng on Coursera</p>
+            </div>
+            <a href="#" class="learning-link">Start Learning <i class="fas fa-external-link-alt"></i></a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

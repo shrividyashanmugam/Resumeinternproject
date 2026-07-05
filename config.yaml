@@ -1,0 +1,60 @@
+# HireMind AI - Application Configuration
+
+app:
+  name: HireMind AI
+  secret_key: change-this-secret-key-in-production
+  debug: true
+  host: 0.0.0.0
+  port: 5000
+
+database:
+  # Set type to "mysql" for production or "sqlite" for local dev without MySQL
+  type: sqlite
+  mysql:
+    host: localhost
+    port: 3306
+    user: root
+    password: ""
+    database: hiremind_ai
+  sqlite:
+    path: instance/hiremind.db
+
+jwt:
+  secret_key: change-this-jwt-secret-in-production
+  access_token_expires_hours: 24
+
+uploads:
+  folder: uploads
+  max_size_mb: 5
+  allowed_resume: [pdf, docx]
+  allowed_images: [jpg, jpeg, png, webp]
+
+ai:
+  ats:
+    keyword_weight: 0.45
+    format_weight: 0.25
+    experience_weight: 0.15
+    skills_weight: 0.15
+    min_score: 0
+    max_score: 100
+  skill_extraction:
+    min_skill_length: 2
+    use_yaml_skills: true
+  ranking:
+    ats_weight: 0.6
+    skill_fit_weight: 0.4
+
+paths:
+  skills_dataset: backend/data/skills.yaml
+  learning_resources: backend/data/learning_resources.yaml
+  stopwords: backend/data/stopwords.yaml
+
+cors:
+  origins:
+    - http://localhost:5000
+    - http://127.0.0.1:5000
+    - http://localhost:8080
+    - http://127.0.0.1:8080
+
+seed:
+  enabled: true

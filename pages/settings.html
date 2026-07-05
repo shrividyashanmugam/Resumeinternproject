@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - HireMind AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-circles">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <nav class="navbar-custom">
+    <div class="d-flex align-items-center gap-3">
+      <button class="navbar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <a href="job-seeker-dashboard.html" class="navbar-brand-custom"><i class="fas fa-brain"></i> HireMind AI</a>
+    </div>
+    <button class="navbar-toggle" id="navToggle"><i class="fas fa-ellipsis-v"></i></button>
+    <ul class="navbar-nav-custom" id="navMenu">
+      <li><a href="profile.html" class="nav-link-custom"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="settings.html" class="nav-link-custom"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="blog.html" class="nav-link-custom"><i class="fas fa-newspaper"></i> Blog</a></li>
+      <li><a href="../index.html" class="nav-link-custom logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <ul class="sidebar-menu" id="sidebarMenu"></ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <div class="page-header fade-in-up">
+        <h1 class="page-title">Settings</h1>
+        <p class="page-subtitle">Manage your account preferences and security</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <!-- Account Settings -->
+          <div class="glass-card settings-section fade-in-up">
+            <h4 class="settings-section-title"><i class="fas fa-user-cog me-2"></i>Account Settings</h4>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Name</label>
+                  <input type="text" class="form-control-custom" value="John Doe">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Email</label>
+                  <input type="email" class="form-control-custom" value="john.doe@email.com">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Phone</label>
+                  <input type="tel" class="form-control-custom" value="+91 98765 43210">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group-custom">
+                  <label class="form-label-custom">Location</label>
+                  <input type="text" class="form-control-custom" value="Bangalore, India">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appearance -->
+          <div class="glass-card settings-section fade-in-up">
+            <h4 class="settings-section-title"><i class="fas fa-palette me-2"></i>Appearance</h4>
+            <div class="theme-selector">
+              <button class="theme-option active" data-theme="light"><i class="fas fa-sun me-1"></i> Light Mode</button>
+              <button class="theme-option" data-theme="dark"><i class="fas fa-moon me-1"></i> Dark Mode</button>
+            </div>
+          </div>
+
+          <!-- Connected Accounts -->
+          <div class="glass-card settings-section fade-in-up">
+            <h4 class="settings-section-title"><i class="fas fa-link me-2"></i>Connected Accounts</h4>
+            <div class="setting-row">
+              <div class="setting-info"><h6><i class="fab fa-linkedin text-primary me-2"></i>LinkedIn</h6><p>Connect your LinkedIn profile</p></div>
+              <button class="btn-outline-custom btn-sm">Connect</button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h6><i class="fab fa-github me-2"></i>GitHub</h6><p>Connect your GitHub account</p></div>
+              <button class="btn-outline-custom btn-sm">Connect</button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h6><i class="fas fa-globe me-2"></i>Portfolio</h6><p>Link your portfolio website</p></div>
+              <button class="btn-outline-custom btn-sm">Connect</button>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="glass-card settings-section fade-in-up">
+            <h4 class="settings-section-title"><i class="fas fa-bell me-2"></i>Notifications</h4>
+            <div class="setting-row">
+              <div class="setting-info"><h6>Job Recommendations</h6><p>Get notified about matching jobs</p></div>
+              <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h6>ATS Updates</h6><p>Receive ATS score analysis updates</p></div>
+              <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h6>Application Updates</h6><p>Track your job application status</p></div>
+              <label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h6>Blog Notifications</h6><p>New career advice and blog posts</p></div>
+              <label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="glass-card settings-section fade-in-up">
+            <h4 class="settings-section-title"><i class="fas fa-shield-alt me-2"></i>Security</h4>
+            <div class="setting-row">
+              <div class="setting-info"><h6>Change Password</h6><p>Update your account password</p></div>
+              <button class="btn-outline-custom btn-sm">Change</button>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h6>Two Factor Authentication</h6><p>Add an extra layer of security</p></div>
+              <label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-info"><h6>Download My Data</h6><p>Export all your account data</p></div>
+              <button class="btn-outline-custom btn-sm"><i class="fas fa-download"></i> Download</button>
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="glass-card settings-section danger-zone fade-in-up">
+            <h4 class="settings-section-title" style="color:var(--danger)"><i class="fas fa-exclamation-triangle me-2"></i>Danger Zone</h4>
+            <div class="setting-row">
+              <div class="setting-info"><h6>Delete Account</h6><p>Permanently delete your account and all data</p></div>
+              <button class="btn-danger-custom btn-sm">Delete Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

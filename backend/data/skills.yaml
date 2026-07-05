@@ -1,0 +1,112 @@
+# Skill categories and aliases for AI extraction & matching
+categories:
+  programming:
+    - Python
+    - Java
+    - JavaScript
+    - TypeScript
+    - C++
+    - C
+    - Go
+    - Rust
+    - Ruby
+    - PHP
+    - Swift
+    - Kotlin
+    - Scala
+    - R
+  web_frontend:
+    - HTML
+    - CSS
+    - React
+    - Angular
+    - Vue.js
+    - Next.js
+    - Bootstrap
+    - Tailwind CSS
+    - SASS
+  web_backend:
+    - Node.js
+    - Express.js
+    - Flask
+    - Django
+    - FastAPI
+    - Spring Boot
+    - REST APIs
+    - GraphQL
+  databases:
+    - MySQL
+    - PostgreSQL
+    - MongoDB
+    - Redis
+    - SQLite
+    - Oracle
+    - SQL
+    - NoSQL
+  cloud_devops:
+    - AWS
+    - Azure
+    - Google Cloud
+    - Docker
+    - Kubernetes
+    - CI/CD
+    - Jenkins
+    - Terraform
+    - Linux
+    - Git
+  data_ai:
+    - Machine Learning
+    - Deep Learning
+    - TensorFlow
+    - PyTorch
+    - Pandas
+    - NumPy
+    - Scikit-learn
+    - NLP
+    - Data Analysis
+    - Computer Vision
+  tools:
+    - Git
+    - Jira
+    - Figma
+    - Postman
+    - Agile
+    - Scrum
+    - Microservices
+
+aliases:
+  js: JavaScript
+  ts: TypeScript
+  node: Node.js
+  react.js: React
+  vue: Vue.js
+  ml: Machine Learning
+  dl: Deep Learning
+  aws: AWS
+  gcp: Google Cloud
+  k8s: Kubernetes
+  postgres: PostgreSQL
+  mongo: MongoDB
+  express: Express.js
+  rest: REST APIs
+  api: REST APIs
+
+job_keywords:
+  senior:
+    - leadership
+    - mentoring
+    - architecture
+    - scalable
+    - team lead
+  engineering:
+    - develop
+    - design
+    - implement
+    - build
+    - deploy
+    - maintain
+  soft_skills:
+    - communication
+    - problem solving
+    - teamwork
+    - analytical

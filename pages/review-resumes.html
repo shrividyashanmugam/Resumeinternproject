@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Resumes - HireMind AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body data-role="recruiter">
+
+  <div class="bg-circles">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <nav class="navbar-custom">
+    <div class="d-flex align-items-center gap-3">
+      <button class="navbar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <a href="recruiter-dashboard.html" class="navbar-brand-custom"><i class="fas fa-brain"></i> HireMind AI</a>
+    </div>
+    <button class="navbar-toggle" id="navToggle"><i class="fas fa-ellipsis-v"></i></button>
+    <ul class="navbar-nav-custom" id="navMenu">
+      <li><a href="profile.html" class="nav-link-custom"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="settings.html" class="nav-link-custom"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="blog.html" class="nav-link-custom"><i class="fas fa-newspaper"></i> Blog</a></li>
+      <li><a href="../index.html" class="nav-link-custom logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <ul class="sidebar-menu" id="sidebarMenu"></ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <div class="page-header fade-in-up">
+        <h1 class="page-title">Review Candidate Resumes</h1>
+        <p class="page-subtitle">Candidates ranked by ATS score and skill fit for your job postings</p>
+      </div>
+
+      <!-- Filter -->
+      <div class="glass-card mb-4 fade-in-up">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-5">
+            <label class="form-label-custom">Filter by Job Posting</label>
+            <select class="form-control-custom" id="jobFilter">
+              <option value="all">All Job Postings</option>
+              <option value="senior-software-engineer">Senior Software Engineer</option>
+              <option value="frontend-developer">Frontend Developer</option>
+              <option value="data-science-intern">Data Science Intern</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label-custom">Sort By</label>
+            <select class="form-control-custom" id="sortFilter">
+              <option value="ats-desc">ATS Score (High to Low)</option>
+              <option value="skill-desc">Skill Fit (High to Low)</option>
+              <option value="recent">Most Recent</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <button class="btn-primary-custom w-100 justify-content-center" onclick="sortCandidates()">
+              <i class="fas fa-filter"></i> Apply Filter
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-7 fade-in-up">
+          <div class="glass-card">
+            <h5 class="mb-3"><i class="fas fa-chart-bar text-primary me-2"></i>Top Candidates by ATS Score</h5>
+            <div class="bar-chart-visual" style="height:220px">
+              <div class="bar-item">
+                <div class="bar-fill" data-height="92" style="height:0"></div>
+                <span class="bar-label">Priya S.</span>
+              </div>
+              <div class="bar-item">
+                <div class="bar-fill" data-height="88" style="height:0"></div>
+                <span class="bar-label">Arjun K.</span>
+              </div>
+              <div class="bar-item">
+                <div class="bar-fill" data-height="85" style="height:0"></div>
+                <span class="bar-label">Neha M.</span>
+              </div>
+              <div class="bar-item">
+                <div class="bar-fill" data-height="78" style="height:0"></div>
+                <span class="bar-label">Rahul P.</span>
+              </div>
+              <div class="bar-item">
+                <div class="bar-fill" data-height="72" style="height:0"></div>
+                <span class="bar-label">Ananya R.</span>
+              </div>
+              <div class="bar-item">
+                <div class="bar-fill" data-height="65" style="height:0"></div>
+                <span class="bar-label">Vikram J.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 fade-in-up">
+          <div class="glass-card">
+            <h5 class="mb-3"><i class="fas fa-chart-pie text-primary me-2"></i>Skill Fit Distribution</h5>
+            <div class="chart-container">
+              <div class="pie-chart-visual" style="background:conic-gradient(var(--success) 0deg 144deg, var(--warning) 144deg 252deg, var(--danger) 252deg 360deg)">
+                <span class="pie-chart-value" style="font-size:1.2rem">68%</span>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center gap-4 mt-3" style="font-size:0.78rem">
+              <span><span style="color:var(--success)">●</span> High Fit (80%+)</span>
+              <span><span style="color:var(--warning)">●</span> Medium (60-79%)</span>
+              <span><span style="color:var(--danger)">●</span> Low (&lt;60%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Candidate Table -->
+      <div class="glass-card fade-in-up">
+        <h5 class="mb-4"><i class="fas fa-table text-primary me-2"></i>Candidate Rankings</h5>
+        <div class="table-responsive">
+          <table class="data-table" id="candidateTable">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Candidate</th>
+                <th>Applied For</th>
+                <th>ATS Score</th>
+                <th>Skill Fit</th>
+                <th>Matched Skills</th>
+                <th>Missing Skills</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-ats="92" data-skill="89">
+                <td><span class="rank-badge rank-1">1</span></td>
+                <td>
+                  <div class="candidate-cell">
+                    <div class="candidate-avatar">PS</div>
+                    <div><strong>Priya Sharma</strong><br><small class="text-muted">priya.s@email.com</small></div>
+                  </div>
+                </td>
+                <td>Senior Software Engineer</td>
+                <td><span class="score-badge score-high">92%</span></td>
+                <td>
+                  <div class="mini-progress"><div class="mini-progress-bar" style="width:89%"></div></div>
+                  <small>89%</small>
+                </td>
+                <td><span class="keyword-tag keyword-matched">React</span><span class="keyword-tag keyword-matched">Node.js</span><span class="keyword-tag keyword-matched">AWS</span></td>
+                <td><span class="keyword-tag keyword-missing">Docker</span></td>
+                <td><span class="status-badge status-success">Shortlisted</span></td>
+                <td><button class="btn-table-action"><i class="fas fa-eye"></i> View</button></td>
+              </tr>
+              <tr data-ats="88" data-skill="85">
+                <td><span class="rank-badge rank-2">2</span></td>
+                <td>
+                  <div class="candidate-cell">
+                    <div class="candidate-avatar">AK</div>
+                    <div><strong>Arjun Kulkarni</strong><br><small class="text-muted">arjun.k@email.com</small></div>
+                  </div>
+                </td>
+                <td>Senior Software Engineer</td>
+                <td><span class="score-badge score-high">88%</span></td>
+                <td>
+                  <div class="mini-progress"><div class="mini-progress-bar" style="width:85%"></div></div>
+                  <small>85%</small>
+                </td>
+                <td><span class="keyword-tag keyword-matched">React</span><span class="keyword-tag keyword-matched">AWS</span><span class="keyword-tag keyword-matched">Docker</span></td>
+                <td><span class="keyword-tag keyword-missing">CI/CD</span></td>
+                <td><span class="status-badge status-pending">Under Review</span></td>
+                <td><button class="btn-table-action"><i class="fas fa-eye"></i> View</button></td>
+              </tr>
+              <tr data-ats="85" data-skill="82">
+                <td><span class="rank-badge rank-3">3</span></td>
+                <td>
+                  <div class="candidate-cell">
+                    <div class="candidate-avatar">NM</div>
+                    <div><strong>Neha Mehta</strong><br><small class="text-muted">neha.m@email.com</small></div>
+                  </div>
+                </td>
+                <td>Frontend Developer</td>
+                <td><span class="score-badge score-high">85%</span></td>
+                <td>
+                  <div class="mini-progress"><div class="mini-progress-bar" style="width:82%"></div></div>
+                  <small>82%</small>
+                </td>
+                <td><span class="keyword-tag keyword-matched">React</span><span class="keyword-tag keyword-matched">HTML</span><span class="keyword-tag keyword-matched">CSS</span></td>
+                <td><span class="keyword-tag keyword-missing">TypeScript</span></td>
+                <td><span class="status-badge status-success">Shortlisted</span></td>
+                <td><button class="btn-table-action"><i class="fas fa-eye"></i> View</button></td>
+              </tr>
+              <tr data-ats="78" data-skill="74">
+                <td><span class="rank-badge">4</span></td>
+                <td>
+                  <div class="candidate-cell">
+                    <div class="candidate-avatar">RP</div>
+                    <div><strong>Rahul Patel</strong><br><small class="text-muted">rahul.p@email.com</small></div>
+                  </div>
+                </td>
+                <td>Senior Software Engineer</td>
+                <td><span class="score-badge score-mid">78%</span></td>
+                <td>
+                  <div class="mini-progress"><div class="mini-progress-bar" style="width:74%"></div></div>
+                  <small>74%</small>
+                </td>
+                <td><span class="keyword-tag keyword-matched">Node.js</span><span class="keyword-tag keyword-matched">React</span></td>
+                <td><span class="keyword-tag keyword-missing">AWS</span><span class="keyword-tag keyword-missing">Docker</span></td>
+                <td><span class="status-badge status-pending">Under Review</span></td>
+                <td><button class="btn-table-action"><i class="fas fa-eye"></i> View</button></td>
+              </tr>
+              <tr data-ats="72" data-skill="68">
+                <td><span class="rank-badge">5</span></td>
+                <td>
+                  <div class="candidate-cell">
+                    <div class="candidate-avatar">AR</div>
+                    <div><strong>Ananya Reddy</strong><br><small class="text-muted">ananya.r@email.com</small></div>
+                  </div>
+                </td>
+                <td>Data Science Intern</td>
+                <td><span class="score-badge score-mid">72%</span></td>
+                <td>
+                  <div class="mini-progress"><div class="mini-progress-bar" style="width:68%"></div></div>
+                  <small>68%</small>
+                </td>
+                <td><span class="keyword-tag keyword-matched">Python</span><span class="keyword-tag keyword-matched">SQL</span></td>
+                <td><span class="keyword-tag keyword-missing">ML</span><span class="keyword-tag keyword-missing">TensorFlow</span></td>
+                <td><span class="status-badge status-pending">Under Review</span></td>
+                <td><button class="btn-table-action"><i class="fas fa-eye"></i> View</button></td>
+              </tr>
+              <tr data-ats="65" data-skill="58">
+                <td><span class="rank-badge">6</span></td>
+                <td>
+                  <div class="candidate-cell">
+                    <div class="candidate-avatar">VJ</div>
+                    <div><strong>Vikram Joshi</strong><br><small class="text-muted">vikram.j@email.com</small></div>
+                  </div>
+                </td>
+                <td>Frontend Developer</td>
+                <td><span class="score-badge score-low">65%</span></td>
+                <td>
+                  <div class="mini-progress"><div class="mini-progress-bar" style="width:58%"></div></div>
+                  <small>58%</small>
+                </td>
+                <td><span class="keyword-tag keyword-matched">JavaScript</span><span class="keyword-tag keyword-matched">CSS</span></td>
+                <td><span class="keyword-tag keyword-missing">React</span><span class="keyword-tag keyword-missing">TypeScript</span></td>
+                <td><span class="status-badge" style="background:rgba(239,68,68,0.1);color:var(--danger)">Rejected</span></td>
+                <td><button class="btn-table-action"><i class="fas fa-eye"></i> View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

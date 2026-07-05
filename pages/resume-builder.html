@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder - HireMind AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body data-role="seeker">
+
+  <div class="bg-circles">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <nav class="navbar-custom">
+    <div class="d-flex align-items-center gap-3">
+      <button class="navbar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <a href="job-seeker-dashboard.html" class="navbar-brand-custom"><i class="fas fa-brain"></i> HireMind AI</a>
+    </div>
+    <button class="navbar-toggle" id="navToggle"><i class="fas fa-ellipsis-v"></i></button>
+    <ul class="navbar-nav-custom" id="navMenu">
+      <li><a href="profile.html" class="nav-link-custom"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="settings.html" class="nav-link-custom"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="blog.html" class="nav-link-custom"><i class="fas fa-newspaper"></i> Blog</a></li>
+      <li><a href="../index.html" class="nav-link-custom logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <ul class="sidebar-menu" id="sidebarMenu"></ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <div class="page-header fade-in-up">
+        <h1 class="page-title">Sample Resume Builder</h1>
+        <p class="page-subtitle">Create an ATS-friendly resume with our smart builder</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6 fade-in-up">
+          <div class="glass-card">
+            <h5 class="mb-4">Resume Details</h5>
+            <form onsubmit="handleGenerateResume(event)">
+              <div class="form-group-custom">
+                <label class="form-label-custom">Name</label>
+                <input type="text" id="resumeName" class="form-control-custom" placeholder="John Doe">
+              </div>
+              <div class="form-group-custom">
+                <label class="form-label-custom">Contact</label>
+                <input type="text" id="resumeContact" class="form-control-custom" placeholder="email@example.com | +91 XXXXX | City">
+              </div>
+              <div class="form-group-custom">
+                <label class="form-label-custom">Education</label>
+                <textarea id="resumeEducation" class="form-control-custom" placeholder="B.Tech Computer Science&#10;XYZ University, 2024"></textarea>
+              </div>
+              <div class="form-group-custom">
+                <label class="form-label-custom">Experience</label>
+                <textarea id="resumeExperience" class="form-control-custom" placeholder="Software Engineer at ABC Corp (2024-Present)&#10;- Built scalable web applications"></textarea>
+              </div>
+              <div class="form-group-custom">
+                <label class="form-label-custom">Projects</label>
+                <textarea id="resumeProjects" class="form-control-custom" placeholder="E-Commerce Platform&#10;- React, Node.js, MongoDB"></textarea>
+              </div>
+              <div class="form-group-custom">
+                <label class="form-label-custom">Skills</label>
+                <input type="text" id="resumeSkills" class="form-control-custom" placeholder="React, Node.js, Python, AWS (comma separated)">
+              </div>
+              <div class="form-group-custom">
+                <label class="form-label-custom">Certifications</label>
+                <textarea id="resumeCertifications" class="form-control-custom" placeholder="AWS Solutions Architect&#10;Google Cloud Associate"></textarea>
+              </div>
+              <div class="d-flex gap-3">
+                <button type="submit" class="btn-primary-custom"><i class="fas fa-magic"></i> Generate Resume</button>
+                <button type="button" class="btn-outline-custom" onclick="generateResumePreview()"><i class="fas fa-eye"></i> Preview Resume</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-lg-6 fade-in-up" id="previewSection">
+          <div class="glass-card">
+            <h5 class="mb-4"><i class="fas fa-eye me-2"></i>Resume Preview</h5>
+            <div class="resume-preview" id="resumePreview">
+              <p class="text-center text-secondary">Fill in the form and click "Generate Resume" or "Preview Resume" to see your ATS-friendly resume here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

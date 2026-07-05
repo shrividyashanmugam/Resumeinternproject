@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - HireMind AI</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="bg-circles">
+    <div class="bg-circle bg-circle-1"></div>
+    <div class="bg-circle bg-circle-2"></div>
+    <div class="bg-circle bg-circle-3"></div>
+  </div>
+
+  <nav class="navbar-custom">
+    <div class="d-flex align-items-center gap-3">
+      <button class="navbar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+      <a href="job-seeker-dashboard.html" class="navbar-brand-custom"><i class="fas fa-brain"></i> HireMind AI</a>
+    </div>
+    <button class="navbar-toggle" id="navToggle"><i class="fas fa-ellipsis-v"></i></button>
+    <ul class="navbar-nav-custom" id="navMenu">
+      <li><a href="profile.html" class="nav-link-custom"><i class="fas fa-user"></i> Profile</a></li>
+      <li><a href="settings.html" class="nav-link-custom"><i class="fas fa-cog"></i> Settings</a></li>
+      <li><a href="blog.html" class="nav-link-custom"><i class="fas fa-newspaper"></i> Blog</a></li>
+      <li><a href="../index.html" class="nav-link-custom logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="layout-wrapper">
+    <aside class="sidebar" id="sidebar">
+      <ul class="sidebar-menu" id="sidebarMenu"></ul>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <div class="glass-card mb-4 fade-in-up">
+        <div class="profile-header">
+          <div class="profile-avatar">JD</div>
+          <div class="profile-info flex-grow-1">
+            <h3>John Doe</h3>
+            <p><i class="fas fa-envelope me-2"></i>john.doe@email.com</p>
+            <p><i class="fas fa-user-tag me-2"></i><span id="profileRoleLabel">Job Seeker</span></p>
+            <span class="profile-role-badge" id="profileRoleBadge">Experienced</span>
+          </div>
+          <a href="edit-profile.html" class="btn-primary-custom"><i class="fas fa-edit"></i> Edit Profile</a>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4" id="seekerStats">
+        <div class="col-md-4 fade-in-up">
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="stat-number">78%</div>
+            <div class="stat-label">Latest ATS Score</div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in-up">
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><i class="fas fa-paper-plane"></i></div>
+            <div class="stat-number" data-counter="12">0</div>
+            <div class="stat-label">Total Applications</div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in-up">
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><i class="fas fa-star"></i></div>
+            <div class="stat-number" data-counter="8">0</div>
+            <div class="stat-label">Recommended Jobs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4" id="recruiterStats" style="display:none">
+        <div class="col-md-4 fade-in-up">
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+            <div class="stat-number" data-counter="24">0</div>
+            <div class="stat-label">Active Job Postings</div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in-up">
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+            <div class="stat-number" data-counter="186">0</div>
+            <div class="stat-label">Resumes Received</div>
+          </div>
+        </div>
+        <div class="col-md-4 fade-in-up">
+          <div class="glass-card stat-card">
+            <div class="stat-icon"><i class="fas fa-star"></i></div>
+            <div class="stat-number" data-counter="42">0</div>
+            <div class="stat-label">Top Matches</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6 fade-in-up" id="seekerInfo">
+          <div class="glass-card">
+            <h5 class="mb-4">Personal Information</h5>
+            <div class="mb-3"><strong>Qualification:</strong> <span class="text-secondary">B.Tech Computer Science</span></div>
+            <div class="mb-3"><strong>Institute:</strong> <span class="text-secondary">Indian Institute of Technology</span></div>
+            <div class="mb-3"><strong>Completion Year:</strong> <span class="text-secondary">2022</span></div>
+            <div><strong>Phone:</strong> <span class="text-secondary">+91 98765 43210</span></div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 fade-in-up" id="recruiterInfo" style="display:none">
+          <div class="glass-card">
+            <h5 class="mb-4">Company Information</h5>
+            <div class="mb-3"><strong>Company:</strong> <span class="text-secondary">TechCorp Solutions</span></div>
+            <div class="mb-3"><strong>Designation:</strong> <span class="text-secondary">HR Manager</span></div>
+            <div class="mb-3"><strong>Department:</strong> <span class="text-secondary">Human Resources</span></div>
+            <div><strong>Phone:</strong> <span class="text-secondary">+91 98765 43210</span></div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 fade-in-up">
+          <div class="glass-card">
+            <h5 class="mb-4">Resume Status</h5>
+            <div class="status-item">
+              <span>Resume Uploaded</span>
+              <span class="status-badge status-success">Yes</span>
+            </div>
+            <div class="status-item">
+              <span>ATS Ready</span>
+              <span class="status-badge status-success">Ready</span>
+            </div>
+            <div class="status-item">
+              <span>Last Updated</span>
+              <span class="text-secondary" style="font-size:0.85rem">May 28, 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 fade-in-up">
+          <div class="glass-card">
+            <h5 class="mb-3">Skills</h5>
+            <span class="skill-badge">React</span>
+            <span class="skill-badge">Node.js</span>
+            <span class="skill-badge">JavaScript</span>
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">MongoDB</span>
+            <span class="skill-badge">REST APIs</span>
+            <span class="skill-badge">Git</span>
+            <span class="skill-badge">HTML/CSS</span>
+            <span class="skill-badge">Express.js</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
